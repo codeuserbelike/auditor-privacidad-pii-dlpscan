@@ -1,0 +1,36 @@
+token_cliente,ciudad,segmento,productos_activos,antiguedad_meses,score_interno,tarjeta_enmascarada,correo_contacto,referencia_lote
+PSEUDO_19a0734f2e26,Cartagena,Masivo,2,9,627,****-****-****-1001,[REDACTED_EMAIL],LOTE-ML-2026-001
+PSEUDO_f20923c9b3b6,Bogota,Preferente,3,12,634,****-****-****-1002,[REDACTED_EMAIL],LOTE-ML-2026-002
+PSEUDO_8fe8c82eda04,Medellin,PYME,4,15,641,****-****-****-1003,[REDACTED_EMAIL],LOTE-ML-2026-003
+PSEUDO_27f077a22a99,Barranquilla,Empresarial,1,18,648,****-****-****-1004,[REDACTED_EMAIL],LOTE-ML-2026-004
+PSEUDO_ded95d15a568,Cali,Joven,2,21,655,****-****-****-1005,[REDACTED_EMAIL],LOTE-ML-2026-005
+PSEUDO_4cf1bb3a8731,Bucaramanga,Masivo,3,24,662,****-****-****-1006,[REDACTED_EMAIL],LOTE-ML-2026-006
+PSEUDO_f30bf05ab707,Pereira,Preferente,4,27,669,****-****-****-1007,[REDACTED_EMAIL],LOTE-ML-2026-007
+PSEUDO_e327d67c6b65,Santa Marta,PYME,1,30,676,****-****-****-1008,[REDACTED_EMAIL],LOTE-ML-2026-008
+PSEUDO_3e578e2c5037,Cartagena,Empresarial,2,33,683,****-****-****-1009,[REDACTED_EMAIL],LOTE-ML-2026-009
+PSEUDO_909055e8d1fb,Bogota,Joven,3,36,690,****-****-****-1010,[REDACTED_EMAIL],LOTE-ML-2026-010
+PSEUDO_a62dba52077d,Medellin,Masivo,4,39,697,****-****-****-1011,[REDACTED_EMAIL],LOTE-ML-2026-011
+PSEUDO_a3308de04d2d,Barranquilla,Preferente,1,42,704,****-****-****-1012,[REDACTED_EMAIL],LOTE-ML-2026-012
+PSEUDO_c6bb7293b0fb,Cali,PYME,2,45,711,****-****-****-1013,[REDACTED_EMAIL],LOTE-ML-2026-013
+PSEUDO_e63a65d93829,Bucaramanga,Empresarial,3,48,718,****-****-****-1014,[REDACTED_EMAIL],LOTE-ML-2026-014
+PSEUDO_125bb70e0c43,Pereira,Joven,4,51,725,****-****-****-1015,[REDACTED_EMAIL],LOTE-ML-2026-015
+PSEUDO_6b6d92cd1fda,Santa Marta,Masivo,1,54,732,****-****-****-1016,[REDACTED_EMAIL],LOTE-ML-2026-016
+PSEUDO_46b48f5701c6,Cartagena,Preferente,2,57,739,****-****-****-1017,[REDACTED_EMAIL],LOTE-ML-2026-017
+PSEUDO_9b70ff42284d,Bogota,PYME,3,60,746,****-****-****-1018,[REDACTED_EMAIL],LOTE-ML-2026-018
+PSEUDO_f13250e50583,Medellin,Empresarial,4,63,753,****-****-****-1019,[REDACTED_EMAIL],LOTE-ML-2026-019
+PSEUDO_3c8e695a9ea1,Barranquilla,Joven,1,66,760,****-****-****-1020,[REDACTED_EMAIL],LOTE-ML-2026-020
+PSEUDO_4c0137fd0494,Cali,Masivo,2,69,767,****-****-****-1021,[REDACTED_EMAIL],LOTE-ML-2026-021
+PSEUDO_158077504fe1,Bucaramanga,Preferente,3,72,774,****-****-****-1022,[REDACTED_EMAIL],LOTE-ML-2026-022
+PSEUDO_fc3f7325fee5,Pereira,PYME,4,75,781,****-****-****-1023,[REDACTED_EMAIL],LOTE-ML-2026-023
+PSEUDO_5193fa7e89bf,Santa Marta,Empresarial,1,6,788,****-****-****-1024,[REDACTED_EMAIL],LOTE-ML-2026-024
+PSEUDO_5b185a0bae49,Cartagena,Joven,2,9,795,****-****-****-1025,[REDACTED_EMAIL],LOTE-ML-2026-025
+PSEUDO_0fdf9a767150,Bogota,Masivo,3,12,802,****-****-****-1026,[REDACTED_EMAIL],LOTE-ML-2026-026
+PSEUDO_6672a94f10c9,Medellin,Preferente,4,15,809,****-****-****-1027,[REDACTED_EMAIL],LOTE-ML-2026-027
+PSEUDO_2bf0a1e83845,Barranquilla,PYME,1,18,816,****-****-****-1028,[REDACTED_EMAIL],LOTE-ML-2026-028
+PSEUDO_4032381c224c,Cali,Empresarial,2,21,823,****-****-****-1029,[REDACTED_EMAIL],LOTE-ML-2026-029
+PSEUDO_b9dbd5d60df0,Bucaramanga,Joven,3,24,830,****-****-****-1030,[REDACTED_EMAIL],LOTE-ML-2026-030
+PSEUDO_17327f787f55,Pereira,Masivo,4,27,837,****-****-****-1031,[REDACTED_EMAIL],LOTE-ML-2026-031
+PSEUDO_801e8884fac4,Santa Marta,Preferente,1,30,844,****-****-****-1032,[REDACTED_EMAIL],LOTE-ML-2026-032
+PSEUDO_2f93639d9b52,Cartagena,PYME,2,33,621,****-****-****-1033,[REDACTED_EMAIL],LOTE-ML-2026-033
+PSEUDO_b465aaa97a2a,Bogota,Empresarial,3,36,628,****-****-****-1034,[REDACTED_EMAIL],LOTE-ML-2026-034
+PSEUDO_f3c37de8fa02,Medellin,Joven,4,39,635,****-****-****-1035,[REDACTED_EMAIL],LOTE-ML-2026-035

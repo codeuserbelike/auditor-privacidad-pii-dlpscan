@@ -1,0 +1,1104 @@
+{
+  "generated_at": "2026-12-23 01:24:36 UTC",
+  "target_path": "samples",
+  "files_scanned": 3,
+  "total_findings": 806,
+  "global_score": 46,
+  "global_grade": "F",
+  "counts_by_type": {
+    "CEDULA_COLOMBIA": 154,
+    "NIT_COLOMBIA": 93,
+    "EMAIL_PERSONAL": 155,
+    "TELEFONO_COLOMBIA": 154,
+    "PAN_TARJETA": 112,
+    "CUENTA_BANCARIA": 138
+  },
+  "counts_by_severity": {
+    "HIGH": 385,
+    "MEDIUM": 309,
+    "CRITICAL": 112
+  },
+  "algorithmic_filters": {
+    "luhn_rejected_candidates": 156,
+    "dian_nit_rejected_candidates": 4
+  },
+  "file_summaries": [
+    {
+      "file_name": "dataset_limpio_anonimizado.csv",
+      "file_path": "samples/dataset_limpio_anonimizado.csv",
+      "total_lines": 35,
+      "findings_count": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "medium_count": 0,
+      "compliance_score": 100,
+      "grade": "A",
+      "counts_by_type": {},
+      "luhn_rejected": 0,
+      "nit_rejected": 0
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "file_path": "samples/export_clientes_raw.csv",
+      "total_lines": 150,
+      "findings_count": 785,
+      "critical_count": 110,
+      "high_count": 375,
+      "medium_count": 300,
+      "compliance_score": 3,
+      "grade": "F",
+      "counts_by_type": {
+        "CEDULA_COLOMBIA": 150,
+        "NIT_COLOMBIA": 90,
+        "EMAIL_PERSONAL": 150,
+        "TELEFONO_COLOMBIA": 150,
+        "PAN_TARJETA": 110,
+        "CUENTA_BANCARIA": 135
+      },
+      "luhn_rejected": 150,
+      "nit_rejected": 0
+    },
+    {
+      "file_name": "soporte_pqrs.log",
+      "file_path": "samples/soporte_pqrs.log",
+      "total_lines": 35,
+      "findings_count": 21,
+      "critical_count": 2,
+      "high_count": 10,
+      "medium_count": 9,
+      "compliance_score": 35,
+      "grade": "F",
+      "counts_by_type": {
+        "CEDULA_COLOMBIA": 4,
+        "PAN_TARJETA": 2,
+        "EMAIL_PERSONAL": 5,
+        "CUENTA_BANCARIA": 3,
+        "TELEFONO_COLOMBIA": 4,
+        "NIT_COLOMBIA": 3
+      },
+      "luhn_rejected": 6,
+      "nit_rejected": 4
+    }
+  ],
+  "anonymization_verification": {
+    "source_file": "export_clientes_raw.csv",
+    "source_findings": 785,
+    "source_score": 3,
+    "mask": {
+      "output_file": "output/export_clientes_enmascarado.csv",
+      "transformations": 785,
+      "residual_findings": 0,
+      "post_compliance_score": 100,
+      "post_grade": "A"
+    },
+    "pseudonymize": {
+      "output_file": "output/export_clientes_pseudonimizado.csv",
+      "transformations": 785,
+      "residual_findings": 0,
+      "post_compliance_score": 100,
+      "post_grade": "A"
+    }
+  },
+  "sample_findings": [
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 2,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****001",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 2,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-1",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 2,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "c***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 2,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-2001",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 2,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4111-****-****-0017",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 2,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0001",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 3,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****002",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 3,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-9",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 3,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "m***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 3,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "3**-***-3002",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 3,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "5500-****-****-0024",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 3,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0002",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 4,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****003",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 4,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-6",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 4,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "v***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 4,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-1003",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 4,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "3782-*******-0036",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 4,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0003",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 5,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****004",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 5,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-3",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 5,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "s***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 5,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-2004",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 5,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4532-****-****-0044",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 5,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0004",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 6,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****005",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 6,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-0",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 6,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "l***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 6,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "3**-***-3005",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 6,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4111-****-****-0058",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 6,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0005",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 7,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****006",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 7,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-8",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 7,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "s***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 7,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-1006",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 7,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "5500-****-****-0065",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 7,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0006",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 8,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****007",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 8,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-5",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 8,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "m***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 8,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-2007",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 8,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "3782-*******-0077",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 8,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0007",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 9,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****008",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 9,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-2",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 9,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "d***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 9,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "3**-***-3008",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 9,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4532-****-****-0085",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 9,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0008",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 10,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****009",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 10,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-1",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 10,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "s***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 10,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-1009",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 10,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4111-****-****-0090",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 10,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0009",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 11,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****010",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 11,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-8",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 11,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "a***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 11,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-2010",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 11,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "5500-****-****-0107",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 11,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0010",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 12,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****011",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 12,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-5",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 12,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "i***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 12,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "3**-***-3011",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 12,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "3782-*******-0119",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 12,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0011",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 13,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****012",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 13,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-2",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 13,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "a***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 13,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-1012",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 13,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4532-****-****-0127",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 13,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0012",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 14,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****013",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 14,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-1",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 14,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "g***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 14,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-2013",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 14,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4111-****-****-0132",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 14,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0013",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 15,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****014",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 15,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-7",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 15,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "n***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 15,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "3**-***-3014",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 15,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "5500-****-****-0149",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 15,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0014",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 16,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****015",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 16,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-4",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 16,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "p***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 16,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-1015",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 16,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "3782-*******-0150",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 16,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0015",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 17,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****016",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 17,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-1",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 17,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "f***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 17,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "+57 3**-***-2016",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 17,
+      "pii_type": "PAN_TARJETA",
+      "severity": "CRITICAL",
+      "regulation": "PCI-DSS v4.0 Req 3",
+      "masked_evidence": "4532-****-****-0168",
+      "column": "tarjeta_credito",
+      "remediation": "Eliminar PAN en texto claro, aplicar tokenización o truncamiento (máx. primeros 6 y últimos 4 dígitos) conforme a PCI-DSS Req 3.4."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 17,
+      "pii_type": "CUENTA_BANCARIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 / SARLAFT",
+      "masked_evidence": "CTA ****0016",
+      "column": "cuenta_bancaria",
+      "remediation": "Aplicar enmascaramiento parcial o tokenización HMAC y habilitar controles de cifrado en reposo."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 18,
+      "pii_type": "CEDULA_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "CC ****017",
+      "column": "cedula",
+      "remediation": "Reemplazar por identificador seudonimizado determinístico para pipelines de analítica y restringir acceso al maestro de clientes."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 18,
+      "pii_type": "NIT_COLOMBIA",
+      "severity": "HIGH",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "900***-9",
+      "column": "nit_empresa",
+      "remediation": "Pseudonimizar con HMAC-SHA256 o enmascarar antes de compartir exportaciones con áreas analíticas o terceros."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 18,
+      "pii_type": "EMAIL_PERSONAL",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "l***@ejemplo.example",
+      "column": "email",
+      "remediation": "Suprimir correos directos en datasets de entrenamiento ML y conservar solo autorización verificada de tratamiento."
+    },
+    {
+      "file_name": "export_clientes_raw.csv",
+      "line_number": 18,
+      "pii_type": "TELEFONO_COLOMBIA",
+      "severity": "MEDIUM",
+      "regulation": "Ley 1581 de 2012",
+      "masked_evidence": "3**-***-3017",
+      "column": "telefono",
+      "remediation": "Enmascarar líneas telefónicas en logs PQRS y aplicar principio de minimización de datos."
+    }
+  ]
+}
